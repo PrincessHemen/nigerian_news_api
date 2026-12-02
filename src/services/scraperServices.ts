@@ -1,5 +1,5 @@
-import { scrapers } from '../scrapers/index.js'
-import type { NewsArticle } from '../scrapers/types.js'
+import { scrapers, sourceSectors } from '../scrapers/index.js'
+import type { NewsArticle, Sector } from '../scrapers/types.js'
 
 const CONCURRENCY = 5
 
@@ -11,9 +11,10 @@ const CONCURRENCY = 5
 // Returns both, so the caller gets the data and a report of which sources broke.
 //if sourceId included in request, only articles from that source are returned
 
-export async function runAllScrapers(sourceIds?: string[]) {
+export async function runAllScrapers(sourceIds?: string[], sector?: Sector[]){
     const entries = Object.entries(scrapers).filter(
-        ([id]) => !sourceIds || sourceIds.includes(id)
+        ([id]) => !sourceIds || sourceIds.includes(id) &&
+        (!sector || sector.some(s => sourceSectors[id]?.includes(s)))
     )
     const articles: (NewsArticle & { sourceId: string })[] = []
     const errors: { source: string; error: string }[] = []

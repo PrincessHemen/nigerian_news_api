@@ -1,4 +1,5 @@
 import { Router } from 'express'
+import { NG_SYMBOL } from './ng-symbol.js';
 
 const router = Router()
 
@@ -10,8 +11,8 @@ const page = /* html */ `<!doctype html>
 <title>Nigerian News API</title>
 <style>
   :root {
-    --bg: #F4F6F6; --fg: #1a1a1a; --muted: #6b6b6b;
-    --card: #f5f5f4; --border: #e2e2df; --accent: #0a7d3c;
+    --bg: #FFFFF0; --fg: #1f1e1c; --muted: #2b2927;
+    --card: #f3efe0; --border: #e2e2df; --accent: #0a7d3c;
     color-scheme: light dark;
   }
   @media (prefers-color-scheme: dark) {
@@ -38,14 +39,125 @@ const page = /* html */ `<!doctype html>
   th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
   a { color: var(--accent); }
   .soon { opacity: .65; }
+
+  .bg { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    overflow: hidden; color: var(--accent); }
+.bg .d { position: absolute; opacity: .13; fill: none; stroke: currentColor;
+       stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Nigeria map: state borders (default look) */
+.bg .d.ng { stroke-width: 1.2; }
+
+/* positions, sizes, rotations */
+.ng1    { width: 260px; top: 4%;  left: -50px;  transform: rotate(-8deg); }
+.ng2    { width: 170px; bottom: 6%; right: 3%;  transform: rotate(12deg); }
+.paper1 { width: 90px;  top: 18%; right: 6%;    transform: rotate(10deg); }
+.paper2 { width: 70px;  bottom: 22%; left: 5%;  transform: rotate(-14deg); }
+.mic1   { width: 70px;  top: 55%; right: 9%;    transform: rotate(-12deg); }
+.sig1   { width: 80px;  top: 10%; left: 18%;    transform: rotate(-20deg); }
+.sig2   { width: 60px;  bottom: 10%; left: 30%; transform: rotate(15deg); }
+.pin1   { width: 36px;  top: 38%; left: 7%; }
+.pin2   { width: 30px;  top: 72%; right: 20%;   transform: rotate(10deg); }
+.pin3   { width: 28px;  top: 28%; right: 22%;   transform: rotate(-8deg); }
+.quote1 { width: 120px; top: 42%; right: 2%;    transform: rotate(8deg); }
+.tag1   { width: 100px; top: 66%; left: 3%;     transform: rotate(-6deg); }
+.lines1 { width: 110px; bottom: 4%; right: 22%; }
+.squig1 { width: 120px; top: 30%; left: 2%;     transform: rotate(-4deg); }
+.squig2 { width: 100px; bottom: 36%; right: 4%; transform: rotate(6deg); }
+
+@media (max-width: 700px) {            /* keep phones calm */
+.bg .d { opacity: .08; }
+.mic1, .pin3, .squig2, .tag1 { display: none; }
+}
+
 </style>
 
 
 </head>
 
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    ${NG_SYMBOL}
+
+    <!-- Newspaper -->
+    <symbol id="paper" viewBox="0 0 64 64">
+      <path d="M48 20h8v28a4 4 0 0 1-4 4H16"/>
+      <rect x="8" y="10" width="40" height="42" rx="3"/>
+      <rect x="14" y="16" width="28" height="8"/>
+      <path d="M14 32h12M14 38h12M14 44h12M32 32h10M32 38h10M32 44h10"/>
+    </symbol>
+
+    <!-- Press microphone -->
+    <symbol id="mic" viewBox="0 0 64 64">
+      <rect x="22" y="4" width="20" height="30" rx="10"/>
+      <path d="M22 14h20M22 20h20M14 28v2a18 18 0 0 0 36 0v-2M32 48v10M22 58h20"/>
+    </symbol>
+
+    <!-- Broadcast signal -->
+    <symbol id="signal" viewBox="0 0 64 64">
+      <circle cx="32" cy="44" r="3"/>
+      <path d="M25 37A10 10 0 0 1 39 37M18 30A20 20 0 0 1 46 30M11 23A30 30 0 0 1 53 23M32 47v12"/>
+    </symbol>
+
+    <!-- Location pin -->
+    <symbol id="pin" viewBox="0 0 40 56">
+      <path d="M20 52C20 52 4 32 4 20a16 16 0 0 1 32 0C36 32 20 52 20 52Z"/>
+      <circle cx="20" cy="20" r="6"/>
+    </symbol>
+
+    <!-- Big opening quote mark -->
+    <symbol id="quote" viewBox="0 0 80 80">
+      <text x="0" y="75" font-family="Georgia, serif" font-size="110"
+            fill="currentColor" stroke="none">&ldquo;</text>
+    </symbol>
+
+    <!-- NEWS tag -->
+    <symbol id="newstag" viewBox="0 0 120 40">
+      <rect x="2" y="2" width="116" height="36" rx="6"/>
+      <text x="60" y="27" text-anchor="middle" font-family="system-ui, sans-serif"
+            font-size="20" font-weight="800" letter-spacing="4"
+            fill="currentColor" stroke="none">NEWS</text>
+    </symbol>
+
+    <!-- Headline lines -->
+    <symbol id="lines" viewBox="0 0 100 30">
+      <path d="M2 6h96M2 16h68M2 26h84"/>
+    </symbol>
+
+    <!-- Squiggle -->
+    <symbol id="squig" viewBox="0 0 120 20">
+      <path d="M2 10q10-12 20 0t20 0 20 0 20 0 20 0 20 0"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="bg" aria-hidden="true">
+  <svg class="d ng ng1" viewBox="0 0 744.24182 599.92847"><use href="#ng"/></svg>
+  <svg class="d ng ng2" viewBox="0 0 744.24182 599.92847"><use href="#ng"/></svg>
+  <svg class="d paper1" viewBox="0 0 64 64"><use href="#paper"/></svg>
+  <svg class="d paper2" viewBox="0 0 64 64"><use href="#paper"/></svg>
+  <svg class="d mic1"   viewBox="0 0 64 64"><use href="#mic"/></svg>
+  <svg class="d sig1"   viewBox="0 0 64 64"><use href="#signal"/></svg>
+  <svg class="d sig2"   viewBox="0 0 64 64"><use href="#signal"/></svg>
+  <svg class="d pin1"   viewBox="0 0 40 56"><use href="#pin"/></svg>
+  <svg class="d pin2"   viewBox="0 0 40 56"><use href="#pin"/></svg>
+  <svg class="d pin3"   viewBox="0 0 40 56"><use href="#pin"/></svg>
+  <svg class="d quote1" viewBox="0 0 80 80"><use href="#quote"/></svg>
+  <svg class="d tag1"   viewBox="0 0 120 40"><use href="#newstag"/></svg>
+  <svg class="d lines1" viewBox="0 0 100 30"><use href="#lines"/></svg>
+  <svg class="d squig1" viewBox="0 0 120 20"><use href="#squig"/></svg>
+  <svg class="d squig2" viewBox="0 0 120 20"><use href="#squig"/></svg>
+</div>
+
+
 <main>
-  <h1>Nigerian News API <span class="badge">live</span></h1>
+  <h1>Nigerian News API <svg width="24" height="16" viewBox="0 0 3 2" xmlns="http://w3.org" role="img" aria-label="Nigeria flag">
+  <rect width="3" height="2" fill="#008751"/>
+  <rect x="1" width="1" height="2" fill="#ffffff"/>
+</svg>
+ <span class="badge">live</span></h1>
   <p class="tag">Headlines from Nigerian news sites, scraped and normalized into one consistent JSON shape.</p>
 
   <h2>Base URL</h2>
@@ -97,7 +209,7 @@ const page = /* html */ `<!doctype html>
   </div>
 
   <h2>Current sources</h2>
-  <p><code>punch</code>, <code>premiumtimes</code></p>
+  <p><code>Punch</code>, <code>Premium Times</code>, <code>Vanguard</code>, <code>Guardian</code>, <code>This Day</code></p>
 
   <h2>Errors</h2>
   <div class="card">
@@ -120,6 +232,8 @@ const page = /* html */ `<!doctype html>
 </script>
 
 </body>
+
+
 
 </html>`
 

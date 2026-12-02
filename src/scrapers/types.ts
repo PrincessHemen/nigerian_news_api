@@ -21,8 +21,23 @@ export interface HtmlSelectors {
 
 // Configuration for a news site
 // e.g. { type: 'rss', feedUrl: 'https://punchng.com/feed/' }
-export type SourceConfig =
+//export type SourceConfig =
+    //| { type: 'rss'; feedUrl: string }
+    //| { type: 'html'; url: string; selectors: HtmlSelectors }
+    //| { type: 'custom'; run: () => Promise<NewsArticle[]> }  // Puppeteer or anything else
+
+export const SECTORS = ['currentaffairs', 'business', 'sports', 'celebrity', 'culture'] as const
+
+export type Sector = (typeof SECTORS)[number]
+
+export function isSector(value: string): value is Sector {
+    return (SECTORS as readonly string[]).includes(value)
+}
+
+// Configuration for a news site
+export type SourceConfig = (
     | { type: 'rss'; feedUrl: string }
     | { type: 'html'; url: string; selectors: HtmlSelectors }
-    | { type: 'custom'; run: () => Promise<NewsArticle[]> }  // Puppeteer or anything else
+    | { type: 'custom'; run: () => Promise<NewsArticle[]> }
+) & { sectors: Sector[] }
 

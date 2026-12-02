@@ -2,6 +2,7 @@ import {Router} from 'express'
 
 import { runAllScrapers } from '../services/scraperServices.js'
 import { scrapers } from '../scrapers/index.js'
+import { SECTORS, isSector, type Sector } from '../scrapers/types.js'
 
 const router = Router()
 
@@ -31,8 +32,24 @@ router.get('/', async (req, res) => {
         })
     }
 
+    //normalizing for ?sector=culture,celebrity
+    const rawSector = req.query.sector
+    const sectors = (Array.isArray(rawSector) ? rawSector : rawSector ? [rawSector] : [])
+        .flatMap(v => String(v).split(','))
+        .map(s => s.trim().toLowerCase())
+        .filter(Boolean)
+
+    //reject sectors that aren't in SECTORS
+    const unknownSectors = sectors.filter(s => !isSector(s))
+    if (unknownSectors.length) {
+        return res.status(400).json({
+            message: `Unknown sector(s): ${unknownSectors.join(', ')}`,
+            available: SECTORS
+        })
+    }
+
     try {
-        res.json(await runAllScrapers(requested.length ? requested : undefined))
+        res.json(await runAllScrapers(requested.length ? requested : undefined, sectors.length ? (sectors as Sector[]) : undefined))
     } catch (error) {
         console.error(error)
         res.status(500).json({

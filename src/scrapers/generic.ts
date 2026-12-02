@@ -8,7 +8,17 @@ async function fetchText(url: string, accept: string): Promise<string> {
     try {
         const res = await fetch(url, {
             signal: controller.signal,
-            headers: { 'User-Agent': 'Mozilla/5.0 (compatible; NigerianNewsAPI/1.0)', Accept: accept }
+            headers: {
+                'User-Agent':
+                    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+                Accept: accept,
+                'Accept-Language': 'en-US,en;q=0.9',
+                'Cache-Control': 'no-cache',
+                'Sec-Fetch-Dest': 'document',
+                'Sec-Fetch-Mode': 'navigate',
+                'Sec-Fetch-Site': 'none',
+                'Upgrade-Insecure-Requests': '1',
+            }
         })
         if (!res.ok) throw new Error(`${url} returned ${res.status}`)
         return await res.text()
@@ -86,7 +96,7 @@ export async function scrapeRss(feedUrl: string): Promise<NewsArticle[]> {
 }
 
 
-// ---------- Plain HTML (no feed, no JavaScript needed) ----------
+// ---------- Plain HTML ----------
 
 // Scrapes articles from a normal HTML page (for sites with no feed) using the CSS selectors in `sel`.
 // Only works if the articles are in the raw HTML, i.e. visible in View Page Source, not added later by JavaScript.
@@ -116,4 +126,32 @@ export async function scrapeHtml(pageUrl: string, sel: HtmlSelectors): Promise<N
         articles.push({ title, url, image })
     })
     return articles
+}
+
+// ---------- WordPress JSON ----------
+
+// Scrapes articles from a WordPress site's built-in JSON API (/wp-json/), for sites where the RSS feed is blocked.
+export async function scrapeWpJson(siteUrl: string): Promise<NewsArticle[]> {
+    // Build the API address: the 20 latest posts, with `_embed` asking WordPress to include the featured image and author inside each post 
+    const api = `${siteUrl}/wp-json/wp/v2/posts?per_page=25&_embed=wp:featuredmedia,author`
+    // Download the JSON text and convert it into a JavaScript array of posts 
+    const posts = JSON.parse(await fetchText(api, 'application/json')) as any[]
+
+    // Convert each WordPress post into a NewsArticle
+    return posts.map(p => {
+        // `date_gmt` has no timezone marker, so append 'Z' to tell JavaScript it's UTC, then parse it
+        const date = p.date_gmt ? new Date(p.date_gmt + 'Z') : null
+        return {
+            // Titles arrive HTML-encoded (e.g. &#8217; for ’), so load them into Cheerio and read back the plain text, which decodes them
+            title: cheerio.load(p.title?.rendered ?? '').text().trim(),
+            url: p.link as string,
+            // The featured image lives inside the embedded data; `?.` safely gives undefined if any step is missing, and `?? null` turns that into null
+            image: p._embedded?.['wp:featuredmedia']?.[0]?.source_url ?? null,
+            // Only keep the date if it parsed validly, stored as a standard ISO string
+            publishedAt: date && !isNaN(date.getTime()) ? date.toISOString() : null,
+            // The author's name; null if it's missing
+            author: p._embedded?.author?.[0]?.name ?? null,
+        }
+        // Drop incomplete posts  with no title or no URL
+    }).filter(a => a.title && a.url)
 }
