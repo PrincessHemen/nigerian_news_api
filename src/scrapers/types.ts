@@ -26,7 +26,7 @@ export interface HtmlSelectors {
     //| { type: 'html'; url: string; selectors: HtmlSelectors }
     //| { type: 'custom'; run: () => Promise<NewsArticle[]> }  // Puppeteer or anything else
 
-export const SECTORS = ['currentaffairs', 'business', 'sports', 'celebrity', 'culture'] as const
+export const SECTORS = ['currentaffairs', 'business', 'sports', 'celebrity', 'culture', 'tech'] as const
 
 export type Sector = (typeof SECTORS)[number]
 

@@ -209,7 +209,9 @@ const page = /* html */ `<!doctype html>
   </div>
 
   <h2>Current sources</h2>
-  <p><code>Punch</code>, <code>Premium Times</code>, <code>Vanguard</code>, <code>Guardian</code>, <code>This Day</code></p>
+  <,>
+  <code>Punch</code>, <code>Premium Times</code>, <code>Vanguard</code>, <code>Guardian</code>, <code>This Day</code>, <code>Daily Trust</code></p>, <code>Nigerian Tribune</code>, <code>The Sun</code>, <code>Sahara Reporters</code>
+  </p>, 
 
   <h2>Errors</h2>
   <div class="card">
