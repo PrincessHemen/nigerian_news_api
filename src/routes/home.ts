@@ -209,9 +209,36 @@ const page = /* html */ `<!doctype html>
   </div>
 
   <h2>Current sources</h2>
-  <,>
-  <code>Punch</code>, <code>Premium Times</code>, <code>Vanguard</code>, <code>Guardian</code>, <code>This Day</code>, <code>Daily Trust</code></p>, <code>Nigerian Tribune</code>, <code>The Sun</code>, <code>Sahara Reporters</code>
-  </p>, 
+  1) <code>Punch</code><br>
+  2) <code>Premium Times</code><br>
+  3) <code>Vanguard</code><br>
+  4) <code>Guardian</code><br>
+  5) <code>This Day</code><br>
+  6) <code>Daily Trust</code><br>
+  7) <code>Nigerian Tribune</code><br>
+  8) <code>The Sun</code><br>
+  9) <code>Sahara Reporters</code><br>
+  10) <code>Blue Print</code><br>
+  11) <code>New Telegraph</code><br>
+  12) <code>Peoples Gazette</code><br>
+  13) <code>Legit</code><br>
+  14) <code>Daily Nigerian</code><br>
+  15) <code>Ripples Nigeria</code><br>
+  16) <code>The News Guru</code><br>
+  17) <code>Information Nigeria</code><br>
+  18) <code>Business Day</code><br>
+  19) <code>Nairametrics</code><br>
+  20) <code>Techpoint</code><br>
+  21) <code>Ovation</code><br>
+  22) <code>Zikoko</code><br>
+  23) <code>Linda Ikejis Blog</code><br>
+  24) <code>Bella Naija</code><br>
+  25) <code>Pulse Nigeria</code><br>
+  26) <code>Culture Custodian</code><br>
+  27) <code>Complete Sports</code><br>
+  28) <code>Soccernet</code><br>
+  29) <code>Owngoal Nigeria</code><br>
+  30) <code>Brila</code>
 
   <h2>Errors</h2>
   <div class="card">
@@ -223,6 +250,8 @@ const page = /* html */ `<!doctype html>
   </div>
 
   <p class="tag" style="margin-top:40px">Authentication and rate limiting are planned and not yet enabled.</p>
+
+  <h4>Favicon design courtesy <a href="https://www.flaticon.com/free-icons/nigerian" title="nigerian icons">Nigerian icons created by amoghdesign - Flaticon</a></h4>
 </main>
 
 
