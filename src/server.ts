@@ -1,8 +1,12 @@
+import path from "node:path";
 import express from "express";
 import homeRouter from "./routes/home.js";
 import articlesRouter from "./routes/articles.js";
 
 const app = express();
+
+// "../public" resolves correctly from both src/ (dev) and dist/ (production)
+app.use(express.static(path.join(import.meta.dirname, "..", "public")));
 
 app.use("/", homeRouter);
 app.use("/api/articles", articlesRouter);

@@ -9,6 +9,7 @@ const page = /* html */ `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nigerian News API</title>
+<link rel="icon" type="image/x-icon" href="/flag.ico" />
 <style>
   :root {
     --bg: #FFFFF0; --fg: #1f1e1c; --muted: #2b2927;
