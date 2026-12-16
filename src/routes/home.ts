@@ -173,9 +173,16 @@ const page = /* html */ `<!doctype html>
   </div>
 
   <div class="card">
-    <p><span class="method">GET</span><code>/api/sources</code></p>
-    <p>Returns the list of news sources the API pulls from. Use a source's <code>id</code>
+    <p><span class="method">GET</span><code>/api/articles/sources=</code></p>
+    <p>Returns articles from a particular source. Use a source's <code>id</code>
        to match it against the <code>sourceId</code> field on articles.</p>
+    <pre id="curl-sources"></pre>
+  </div>
+
+  <div class="card">
+    <p><span class="method">GET</span><code>/api/articles/sector=</code></p>
+    <p>Returnsarticles only from a particular secotr. Use a sector's <code>id</code>
+       to match it against the <code>sector</code> field on articles.</p>
     <pre id="curl-sources"></pre>
   </div>
 
