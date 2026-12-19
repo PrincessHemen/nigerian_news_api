@@ -30,10 +30,12 @@ const page = /* html */ `<!doctype html>
   .tag { color: var(--muted); }
   .badge { display: inline-block; font-size: .75rem; padding: 2px 8px; border-radius: 999px;
            background: var(--accent); color: #fff; margin-left: 8px; vertical-align: middle; }
+  .sources {text-decoration: underline; font-weight: bold; font-style: oblique}
   .card { background: var(--card); border: 1px solid var(--border);
           border-radius: 10px; padding: 16px; margin-bottom: 12px; }
   .method { font-weight: 700; color: var(--accent); margin-right: 8px; }
   code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85rem; }
+  .sourceName {color: blue; font-style: italic}
   pre { background: var(--card); border: 1px solid var(--border); border-radius: 10px;
         padding: 14px; overflow-x: auto; margin: 8px 0 0; }
   table { width: 100%; border-collapse: collapse; font-size: .9rem; }
@@ -173,10 +175,55 @@ const page = /* html */ `<!doctype html>
   </div>
 
   <div class="card">
-    <p><span class="method">GET</span><code>/api/sources</code></p>
-    <p>Returns the list of news sources the API pulls from. Use a source's <code>id</code>
+    <p><span class="method">GET</span><code>/api/articles/sources=</code></p>
+    <p>Returns articles from a particular source. Use a source's <code>id</code>
        to match it against the <code>sourceId</code> field on articles.</p>
     <pre id="curl-sources"></pre>
+    <p class="sources">
+    Current Sources list. Add after the '=' </br>
+    </p>
+    <p>
+    <span class="sourceName">punch</span> - Punch Newspaper </br>
+    <span class="sourceName">vanguard</span> - Vanguard Newspaper </br>
+    <span class="sourceName">thisday</span> - This Day Newspaper </br>
+    <span class="sourceName">nigeriantribune</span> - Nigerian Tribune Newspaper </br>
+    <span class="sourceName">dailypost</span> - Daily Post Newspaper </br>
+    <span class="sourceName">lindaikeji</span> - Linda Ikeji's Blog </br>
+    <span class="sourceName">pulseng</span> - Pulse Nigeria Blog </br>
+    <span class="sourceName">soccernet</span> - Soccernet Blog </br>
+    <span class="sourceName">dailytrust</span> - Daily Trust Newspaper </br>
+    <span class="sourceName">blueprint</span> - Blueprint Newspaper </br>
+    <span class="sourceName">newtelegraph</span> -  New Telegraph Newspaper </br>
+    <span class="sourceName">peoplesgazette</span> - People's Gazette Newspaper </br>
+    <span class="sourceName">businessday</span> - Business Day Newspaper </br>
+    <span class="sourceName">nairametrics</span> - Nairametrics Magazine </br>
+    <span class="sourceName">techpoint</span> - Techpoint Magazine </br>
+    <span class="sourceName">ovation</span> - Ovation Magazine </br>
+    <span class="sourceName">bellanaija</span> - Bella Naija Blog</br>
+    <span class="sourceName">culturecustodian</span> - Culture Custodian Magazine </br>
+    <span class="sourceName">peoplesgazette</span> - People's Gazette Newspaper </br>
+    <span class="sourceName">legit</span> - Legit Blog </br>
+    <span class="sourceName">brila</span> - Brila Radio </br>
+
+
+    </p>
+  </div>
+
+  <div class="card">
+    <p><span class="method">GET</span><code>/api/articles/sector=</code></p>
+    <p>Returnsarticles only from a particular secotr. Use a sector's <code>id</code>
+       to match it against the <code>sector</code> field on articles.</p>
+    <pre id="curl-sectors"></pre>
+    <p class="sources">
+    Current Sectors list. Add after the '=' </br>
+    </p>
+    <p>
+    <span class="sourceName">currentaffairs</span> - Current Affairs </br>
+    <span class="sourceName">business</span> - Business and Finance News</br>
+    <span class="sourceName">celebrity</span> - Celebrity News and Gossip </br>
+    <span class="sourceName">culture</span> - Nigerian Pop Culture Commentary </br>
+    <span class="sourceName">tech</span> - Technology Industry News </br>
+    </p>
   </div>
 
   <h2>Example response</h2>
@@ -217,29 +264,20 @@ const page = /* html */ `<!doctype html>
   5) <code>This Day</code><br>
   6) <code>Daily Trust</code><br>
   7) <code>Nigerian Tribune</code><br>
-  8) <code>The Sun</code><br>
-  9) <code>Sahara Reporters</code><br>
-  10) <code>Blue Print</code><br>
-  11) <code>New Telegraph</code><br>
-  12) <code>Peoples Gazette</code><br>
-  13) <code>Legit</code><br>
-  14) <code>Daily Nigerian</code><br>
-  15) <code>Ripples Nigeria</code><br>
-  16) <code>The News Guru</code><br>
-  17) <code>Information Nigeria</code><br>
-  18) <code>Business Day</code><br>
-  19) <code>Nairametrics</code><br>
-  20) <code>Techpoint</code><br>
-  21) <code>Ovation</code><br>
-  22) <code>Zikoko</code><br>
-  23) <code>Linda Ikejis Blog</code><br>
-  24) <code>Bella Naija</code><br>
-  25) <code>Pulse Nigeria</code><br>
-  26) <code>Culture Custodian</code><br>
-  27) <code>Complete Sports</code><br>
-  28) <code>Soccernet</code><br>
-  29) <code>Owngoal Nigeria</code><br>
-  30) <code>Brila</code>
+  8) <code>Blue Print</code><br>
+  9) <code>New Telegraph</code><br>
+  10) <code>Peoples Gazette</code><br>
+  11) <code>Legit</code><br>
+  12) <code>Business Day</code><br>
+  13) <code>Nairametrics</code><br>
+  14) <code>Techpoint</code><br>
+  15) <code>Ovation</code><br>
+  16) <code>Linda Ikejis Blog</code><br>
+  17) <code>Bella Naija</code><br>
+  18) <code>Pulse Nigeria</code><br>
+  19) <code>Culture Custodian</code><br>
+  20) <code>Soccernet</code><br>
+  21) <code>Brila</code>
 
   <h2>Errors</h2>
   <div class="card">
@@ -260,7 +298,8 @@ const page = /* html */ `<!doctype html>
   const origin = location.origin;
   document.getElementById('base').textContent = origin + '/api';
   document.getElementById('curl').textContent = 'curl ' + origin + '/api/articles';
-  document.getElementById('curl-sources').textContent = 'curl ' + origin + '/api/sources';
+  document.getElementById('curl-sources').textContent = 'curl ' + origin + '/api/articles?sources=';
+  document.getElementById('curl-sectors').textContent = 'curl ' + origin + '/api/articles?sector=';
 </script>
 
 </body>

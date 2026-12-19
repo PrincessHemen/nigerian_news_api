@@ -1,6 +1,8 @@
 import { expect, test } from 'vitest'
 import { runAllScrapers } from '../services/scraperServices.js'
 
+//Integration Test for API
+
 test.each(['punch', 'vanguard', 'premiumtimes', 'thisday', 'nigeriantribune', 'dailypost', 'lindaikeji', 'pulseng', 'soccernet', 'dailytrust', 'thesun', 'blueprint', 'newtelegraph', 'peoplesgazette', 'ripples', 'newsguru', 'informationng', 'businessday', 'nairametrics', 'techpoint', 'ovation', 'zikoko', 'bellanaija', 'culturecustodian', 'completesports', 'owngoal', 'saharareporters', 'legit', 'dailynigerian', 'brila'])('%s scraper returns valid articles', async (sourceId) => {
   const { articles, errors } = await runAllScrapers([sourceId])
 

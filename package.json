@@ -4,7 +4,10 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "test": "vitest",
+    "test": "npm run test:unit",
+    "test:unit": "vitest run --exclude \"**/*.live.test.ts\"",
+    "test:live": "vitest run src/tests/runAllScrapers.live.test.ts",
+    "test:watch": "vitest --exclude \"**/*.live.test.ts\"",
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js"

@@ -13,8 +13,9 @@ const CONCURRENCY = 5
 
 export async function runAllScrapers(sourceIds?: string[], sector?: Sector[]){
     const entries = Object.entries(scrapers).filter(
-        ([id]) => !sourceIds || sourceIds.includes(id) &&
-        (!sector || sector.some(s => sourceSectors[id]?.includes(s)))
+        ([id]) =>
+            (!sourceIds || sourceIds.includes(id)) &&
+            (!sector || sector.some(s => sourceSectors[id]?.includes(s)))
     )
     const articles: (NewsArticle & { sourceId: string })[] = []
     const errors: { source: string; error: string }[] = []
