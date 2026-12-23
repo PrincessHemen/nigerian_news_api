@@ -18,22 +18,22 @@ const sources: Record<string, SourceConfig> = {
 
     //Sites using Wordpress JSON
     dailytrust: { type: 'custom', run: () => scrapeWpJson('https://dailytrust.com/'), sectors: ['currentaffairs'] },
-    thesun: { type: 'custom', run: () => scrapeWpJson('https://thesun.ng/'), sectors: ['currentaffairs']},
+    //thesun: { type: 'custom', run: () => scrapeWpJson('https://thesun.ng/'), sectors: ['currentaffairs']},
     blueprint: { type: 'custom', run: () => scrapeWpJson('https://blueprint.ng/'), sectors: ['currentaffairs']},
     newtelegraph: { type: 'custom', run: () => scrapeWpJson('https://newtelegraphng.com/'), sectors: ['currentaffairs']},
     peoplesgazette: { type: 'custom', run: () => scrapeWpJson('https://gazettengr.com/'), sectors: ['currentaffairs']},
-    ripples: { type: 'custom', run: () => scrapeWpJson('https://www.ripplesnigeria.com/'), sectors: ['currentaffairs']},
-    newsguru: { type: 'custom', run: () => scrapeWpJson('https://thenewsguru.ng/'), sectors: ['currentaffairs']},
-    informationng: { type: 'custom', run: () => scrapeWpJson('https://www.informationng.com/'), sectors: ['currentaffairs']},
+    //ripples: { type: 'custom', run: () => scrapeWpJson('https://www.ripplesnigeria.com/'), sectors: ['currentaffairs']},
+    //newsguru: { type: 'custom', run: () => scrapeWpJson('https://thenewsguru.ng/'), sectors: ['currentaffairs']},
+    //informationng: { type: 'custom', run: () => scrapeWpJson('https://www.informationng.com/'), sectors: ['currentaffairs']},
     businessday: { type: 'custom', run: () => scrapeWpJson('https://businessday.ng/'), sectors: ['currentaffairs', 'business']},
     nairametrics: { type: 'custom', run: () => scrapeWpJson('https://nairametrics.com/'), sectors: ['business']},
     techpoint: { type: 'custom', run: () => scrapeWpJson('https://techpoint.africa/'), sectors: ['tech']},
     ovation: { type: 'custom', run: () => scrapeWpJson('https://www.ovationinternational.com/'), sectors: ['celebrity']},
-    zikoko: { type: 'custom', run: () => scrapeWpJson('https://www.zikoko.com/'), sectors: ['currentaffairs', 'culture']},
+    //zikoko: { type: 'custom', run: () => scrapeWpJson('https://www.zikoko.com/'), sectors: ['currentaffairs', 'culture']},
     bellanaija: { type: 'custom', run: () => scrapeWpJson('https://www.bellanaija.com/'), sectors: ['celebrity', 'culture']},
     culturecustodian: { type: 'custom', run: () => scrapeWpJson('https://culturecustodian.com/'), sectors: ['culture']},
     completesports: { type: 'custom', run: () => scrapeWpJson('https://www.completesports.com/'), sectors: ['sports']},
-    owngoal: { type: 'custom', run: () => scrapeWpJson('https://owngoalnigeria.com/'), sectors: ['sports']},
+    //owngoal: { type: 'custom', run: () => scrapeWpJson('https://owngoalnigeria.com/'), sectors: ['sports']},
     
 
     // Site using  raw HTML (fill in the selectors from DevTools)
@@ -44,16 +44,16 @@ const sources: Record<string, SourceConfig> = {
         //sectors: ['sitesector'],
     //}, 
 
-    saharareporters: {
-        type: 'html',
-        url: 'https://saharareporters.com/',  
-        selectors: {
-            item: '.card-content',
-            link: 'h2.title a',
-            image: 'img.figure'
-        },
-        sectors: ['currentaffairs']
-    },
+    //saharareporters: {
+        //type: 'html',
+        //url: 'https://saharareporters.com/',  
+        //selectors: {
+            //item: '.card-content',
+            //link: 'h2.title a',
+            //image: 'img.figure'
+        //},
+        //sectors: ['currentaffairs']
+    //},
 
     legit: {
         type: 'html',
@@ -66,16 +66,17 @@ const sources: Record<string, SourceConfig> = {
         sectors: ['currentaffairs', 'celebrity']
     },
 
-    dailynigerian: {
-        type: 'html',
-        url: 'https://dailynigerian.com/',
-        selectors: {
-            item: '.td_module_wrap',
-            link: '.entry-title a',
-            image: '.td-module-thumb .entry-thumb'
-        },
-        sectors: ['currentaffairs']
-    }, 
+    //dailynigerian: {
+        //type: 'html',
+        //url: 'https://dailynigerian.com/',
+        //selectors: {
+            //item: '.td_module_wrap',
+            //link: '.entry-title a',
+            //image: '.td-module-thumb .entry-thumb'
+        //},
+        //sectors: ['currentaffairs']
+    //},
+
     brila: {
         type: 'html',
         url: 'https://brila.net',
