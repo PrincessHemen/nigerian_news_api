@@ -9,6 +9,10 @@ const app = express();
 // "../public" resolves correctly from both src/ (dev) and dist/ (production)
 app.use(express.static(path.join(import.meta.dirname, "..", "public")));
 
+app.get("/health", (_req, res) => {
+    res.send("ok");
+});
+
 app.use("/", homeRouter);
 app.use("/api/articles", articlesRouter);
 
