@@ -1,6 +1,7 @@
 import {Router} from 'express'
 
 import { runAllScrapers } from '../services/scraperServices.js'
+import { getCached, refreshArticles } from '../jobs/scraperJob.js'
 import { scrapers } from '../scrapers/index.js'
 import { SECTORS, isSector, type Sector } from '../scrapers/types.js'
 
@@ -15,7 +16,7 @@ router.get('/', async (req, res) => {
     const raw = req.query.source
 
     //normalizes the three cases of source(s) into one shape, an array:
-    const requested = (Array.isArray(raw) ? raw : raw ? [raw] : [])
+    const requested: string[] = (Array.isArray(raw) ? raw : raw ? [raw] : [])
         //This lets people also write ?source=punch,guardian.
         .flatMap(v => String(v).split(','))
         //Removes stray spaces and lowercases,
@@ -49,12 +50,22 @@ router.get('/', async (req, res) => {
     }
 
     try {
-        res.json(await runAllScrapers(requested.length ? requested : undefined, sectors.length ? (sectors as Sector[]) : undefined))
+        const src = requested.length ? requested : undefined
+        const sec = sectors.length ? (sectors as Sector[]) : undefined
+
+        let data = getCached(src, sec)
+        if (data.updatedAt === null) {          // cold start, first scrape not done yet
+            await refreshArticles()
+            data = getCached(src, sec)
+        }
+        const STALE_MS = 45 * 60 * 1000
+        if (data.updatedAt && Date.now() - Date.parse(data.updatedAt) > STALE_MS) {
+            refreshArticles().catch(console.error)   // self-heal if the pinger failed
+        }
+        res.json(data)
     } catch (error) {
         console.error(error)
-        res.status(500).json({
-            message: 'Scraping Failed'
-        })
+        res.status(500).json({ message: 'Failed to Load Articles' })
     }
 })
 
